@@ -18,6 +18,7 @@ cd sa-verify
 python -m venv venv
 source venv/bin/activate   # macOS/Linux
 pip install -r requirements.txt
+cp .env.example .env       # then edit .env with a real SECRET_KEY
 python seed_data.py        # Seed demo data
 uvicorn app.main:app --reload
 ```
@@ -52,14 +53,7 @@ Open `http://localhost:8000` to use the full application.
 
 ## Demo Accounts
 
-| Username | Password | Role |
-|---|---|---|
-| thabo.candidate | Demo@1234 | Candidate |
-| naledi.candidate | Demo@1234 | Candidate |
-| sipho.candidate | Demo@1234 | Candidate |
-| hr.discovery | Demo@1234 | Employer |
-| hr.standardbank | Demo@1234 | Employer |
-| admin | Admin@1234 | Admin |
+Run `python seed_data.py` to create demo users. Credentials are printed to the console during seeding. Sample accounts span all three roles (candidate, employer, admin).
 
 ## Features
 
@@ -106,6 +100,6 @@ sa-verify/
       components/       # Reusable UI components
       pages/            # Page components by role
       utils/            # Formatters and constants
-  static/               # Legacy static files + uploads
   seed_data.py          # Database seeding script
+  .env.example          # Required environment variables
 ```
