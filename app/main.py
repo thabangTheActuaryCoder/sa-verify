@@ -29,9 +29,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Mount static files (legacy uploads etc.)
-app.mount("/static", StaticFiles(directory="static"), name="static")
-
 # Include API routers
 app.include_router(auth.router)
 app.include_router(candidate.router)
