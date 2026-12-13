@@ -4,7 +4,7 @@ from pydantic_settings import BaseSettings
 class Settings(BaseSettings):
     APP_NAME: str = "SA Verify"
     DATABASE_URL: str = "sqlite:////tmp/sa_verify.db"
-    SECRET_KEY: str = "sa-verify-prototype-secret-key-change-in-production"
+    SECRET_KEY: str  # required — must be set via .env or environment variable
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
 
